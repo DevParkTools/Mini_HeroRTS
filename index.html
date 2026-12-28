@@ -2772,8 +2772,9 @@ function doPortal(u,dt){
 u.ptm-=dt;
 if(u.ptm>0)return;
 u.ord='idle';
-const b=homeHall(u.team);
-if(!b)return;
+const b=homeHall(u.team),id=u.inv[u.pslot];
+if(!b||id===null||id===undefined||ITEMS[id].use!=='portal')return;
+u.inv[u.pslot]=null;
 const ox=u.x,oy=u.y;
 let n=0;
 for(let i=0;i<G.units.length;i++){
@@ -2790,7 +2791,8 @@ const id=h.inv[slot];
 if(id===null||id===undefined)return;
 const it=ITEMS[id];
 if(!it.use)return;
-if(it.use==='portal'){if(!startPortal(h))return;h.inv[slot]=null;sfx('beam');return;}
+if(h.stun>0){if(h.team===0){say('기절 상태입니다');sfx('err');}return;}
+if(it.use==='portal'){if(!startPortal(h))return;h.pslot=slot;sfx('beam');return;}
 if(it.use==='heal'){h.hp=Math.min(h.mhp,h.hp+it.v);addText(h.x,h.y-44,'+'+it.v,'#7dff8a');}
 else if(it.use==='haste'){h.buff=10;addText(h.x,h.y-44,'가속!','#ff9ad0');G.fx.push({k:'ring',x:h.x,y:h.y,t:0,d:0.6,c:'255,140,200',rad:80});}
 else if(it.use==='mana'){h.mana=Math.min(h.mmana,h.mana+it.v);addText(h.x,h.y-44,'+'+it.v,'#7dc8ff');}
@@ -3280,7 +3282,7 @@ for(let i=0;i<G.units.length;i++){const u=G.units[i];if(u.team!==h.team&&u.hp>0&
 const used=[];
 for(let n=0;n<3;n++){
 let best=null,bd=380*380;
-for(let i=0;i<G.units.length;i++){const u=G.units[i];if(u.team===h.team||u.hp<=0||u.hidden||used.indexOf(u)>=0)continue;const d=d2(u.x,u.y,x,y);if(d<bd){bd=d;best=u;}}
+for(let i=0;i<G.units.length;i++){const u=G.units[i];if(u.team===h.team||u.hp<=0||u.hidden||u.veil||used.indexOf(u)>=0)continue;const d=d2(u.x,u.y,x,y);if(d<bd){bd=d;best=u;}}
 if(!best)break;
 used.push(best);
 G.fx.push({k:'beam',rc:G.race[h.team],x:best.x,y:best.y,t:0,d:0.7,hit:false,team:h.team,dmg:S.dmg[L]+h.lv*4,src:h,rad:45});
@@ -3352,6 +3354,7 @@ sfx('shout');
 }
 function canCast(h,s){
 if(!alive(h))return '영웅이 없습니다';
+if(h.stun>0)return '기절 상태입니다';
 if(h.sil>0)return '침묵 상태입니다 (성직자의 정화로 해제)';
 const i='qwer'.indexOf(s),L=h.sk[i];
 if(!L)return '아직 배우지 않은 스킬입니다';
@@ -3362,6 +3365,7 @@ return '';
 
 function dispel(u){
 if(!u||u.k!=='priest'||u.hp<=0)return '성직자가 아닙니다';
+if(u.stun>0)return '기절 상태입니다';
 if(u.dcd>0)return '정화 재사용 대기 중 ('+Math.ceil(u.dcd)+'초)';
 if(u.mana<25)return '마나 부족';
 u.mana-=25;u.dcd=15;u.cast=0.5;
@@ -3404,7 +3408,7 @@ if(u.team===0||foe.team===0)sfx('spell');
 return true;
 }
 function detected(u){
-for(let i=0;i<G.blds.length;i++){const b=G.blds[i];if(b.team!==u.team&&b.done&&(b.k==='tower'||b.k==='hall')&&d2(u.x,u.y,b.x,b.y)<260*260)return true;}
+for(let i=0;i<G.blds.length;i++){const b=G.blds[i];if(b.team!==u.team&&b.done&&(b.k==='tower'||b.k==='hall')&&d2(u.x,u.y,b.x,b.y)<(TOWER_R+10)*(TOWER_R+10))return true;}
 for(let i=0;i<G.units.length;i++){const e=G.units[i];if(e.team!==u.team&&e.fly&&e.hp>0&&d2(u.x,u.y,e.x,e.y)<220*220)return true;}
 return false;
 }
@@ -3421,7 +3425,7 @@ if(u.hp<u.mhp*0.4){const q=u.inv.indexOf(0);if(q>=0)useItem(u,q);}
 let n=0,n2=0,best=null,bd=450*450;
 for(let i=0;i<G.units.length;i++){
 const e=G.units[i];
-if(e.team!==0||e.hp<=0)continue;
+if(e.team!==0||e.hp<=0||e.veil)continue;
 const d=d2(u.x,u.y,e.x,e.y);
 if(d<bd){bd=d;best=e;}
 if(d<280*280)n++;
@@ -3722,6 +3726,7 @@ return '';
 
 const UPC=[[320,210,40],[400,250,55]];
 function upgradeHall(b){
+if(!b)return '건물이 없습니다';
 const r=G.res[b.team];
 if(!b.done)return '건설 중입니다';
 if(b.upT>0)return '업그레이드 중입니다';
@@ -3750,6 +3755,7 @@ const t=TECH[k];
 if(t)for(let i=0;i<G.units.length;i++){const u=G.units[i];if(u.team===team&&u.hp>0&&t.who(u))t.fx(u);}
 }
 function research(b,k){
+if(!b)return '건물이 없습니다';
 if(!b.done||b.rs)return b.rs?'연구 중입니다':'건설 중입니다';
 const U=upg(b.team),L=U[k]||0;
 if(techBusy(b.team,k))return '이미 연구 중입니다';
@@ -3847,7 +3853,7 @@ if(b.k==='tower'&&b.done){
 b.acd-=dt;
 if(b.acd<=0){
 let best=null,bd=TOWER_R*TOWER_R;
-for(let i=0;i<G.units.length;i++){const e=G.units[i];if(e.team===b.team||e.hp<=0||e.hidden)continue;const d=d2(b.x,b.y,e.x,e.y);if(d<bd){bd=d;best=e;}}
+for(let i=0;i<G.units.length;i++){const e=G.units[i];if(e.team===b.team||e.hp<=0||e.hidden||e.veil)continue;const d=d2(b.x,b.y,e.x,e.y);if(d<bd){bd=d;best=e;}}
 if(best){b.acd=1.1;hurt(best,24,b);G.fx.push({k:'bolt',x:b.x,y:b.y-b.r*1.7,x2:best.x,y2:best.y-10,t:0,d:0.15});sfx('hit');}
 else b.acd=0.25;
 }
@@ -4866,7 +4872,7 @@ g.strokeStyle=n>5?'#ff5a4a':(n>0?'#e8d27a':'#8a7a55');g.lineWidth=1;g.strokeRect
 g.fillStyle=n>5?'#ff5a4a':(n>0?'#ffe9a8':'#b8a880');g.fillText(tx,px,py+5);g.textAlign='left';
 }
 for(let i=0;i<G.items.length;i++){const it=G.items[i];if(it.x>x0&&it.x<x1&&it.y>y0&&it.y<y1&&seen(it.x,it.y)){const bob=Math.sin(T*3+it.x)*3;g.fillStyle='rgba(255,230,140,.25)';g.beginPath();g.ellipse(it.x,it.y,14,6,0,0,7);g.fill();circ(g,it.x,it.y-12+bob,7,ITEMS[it.id].col,1.6);}}
-for(let i=0;i<G.units.length;i++){const u=G.units[i];if(u.team!==0&&!seen(u.x,u.y))continue;if(keys.Alt||u.hp<u.mhp*0.999||G.sel.indexOf(u)>=0)if(!u.hidden&&u.x>x0&&u.x<x1&&u.y>y0&&u.y<y1)entBar(u);}
+for(let i=0;i<G.units.length;i++){const u=G.units[i];if(u.team!==0&&!seen(u.x,u.y))continue;if(keys.Alt||u.hp<u.mhp*0.999||G.sel.indexOf(u)>=0)if(!u.hidden&&!(u.veil&&u.team!==0)&&u.x>x0&&u.x<x1&&u.y>y0&&u.y<y1)entBar(u);}
 for(let i=0;i<G.blds.length;i++){const b=G.blds[i];if(b.team===1&&!explored(b.x,b.y))continue;if(keys.Alt||b.hp<b.mhp*0.999||!b.done||G.sel.indexOf(b)>=0)entBar(b);}
 if(hovE&&!ms.touch&&ms.inside&&ms.y<VH&&!G.build&&(hovE.isU||hovE.isB||hovE.isM||hovE.alive))ringFor(hovE,hovE.team===0?'rgba(90,255,110,.75)':(hovE.team===undefined?'rgba(255,225,90,.75)':'rgba(255,80,60,.8)'));
 if(!G.build&&G.bpend)G.bpend=null;
@@ -5987,7 +5993,7 @@ case 'q':case 'r':{const er=canCast(s.hero,id);if(er){say(er);sfx('err');}else{G
 case 'w':{const er=canCast(s.hero,'w');if(er){say(er);sfx('err');}else castW(s.hero);break;}
 case 'e':{const er=canCast(s.hero,'e');if(er){say(er);sfx('err');}else castE(s.hero);break;}
 case 'learn':G.cmdMode='learn';break;
-case 'lq':case 'lw':case 'le':case 'lr':{const er=learnSkill(s.hero,'qwer'.indexOf(id[1]));if(er){say(er);sfx('err');}else{sfx('lvl');say(sk(0,'qwer'.indexOf(id[1]),s.hero.ht).f+' 습득');}if(s.hero.pts<=0)G.cmdMode='';break;}
+case 'lq':case 'lw':case 'le':case 'lr':{if(!s.hero)break;const er=learnSkill(s.hero,'qwer'.indexOf(id[1]));if(er){say(er);sfx('err');}else{sfx('lvl');say(sk(0,'qwer'.indexOf(id[1]),s.hero.ht).f+' 습득');}if(s.hero.pts<=0)G.cmdMode='';break;}
 case 'atk':G.cmdMode='amove';G.build=null;say('공격 이동할 위치를 선택하세요');break;
 case 'ground':G.cmdMode='ground';G.build=null;say('포격할 위치를 선택하세요');break;
 case 'move':G.cmdMode='move';G.build=null;say('이동할 위치를 선택하세요');break;
