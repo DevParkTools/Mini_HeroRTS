@@ -32,6 +32,25 @@ g.globalAlpha=0.35+0.2*Math.sin(tt*6);g.fillStyle=rc===2?'#40ff90':(rc===1?'#ff8
 g.beginPath();g.ellipse(m.x,m.y+m.r*0.3,m.r*0.7,m.r*0.25,0,0,6.283);g.fill();
 g.globalAlpha=1;
 }
+let lakeFlow=null,lakeMap=null,shadeC=null;
+function drawAirFx(g,cx,cy){
+if(LAKE.x+LAKE.rx<cx||LAKE.x-LAKE.rx>cx+W/ZM||LAKE.y+LAKE.ry<cy||LAKE.y-LAKE.ry>cy+VH/ZM)return;
+const MP=MAPS[opt.map]||MAPS[0];
+if(lakeMap!==MP){lakeMap=MP;lakeFlow=new DPGfx.Flow(100,50,(x,y)=>{const u=(x-50)/50,v=(y-25)/25;return [-v*0.8+0.25,u*0.45];},[MP.w1,MP.w0,'#ffffff']);}
+g.save();g.beginPath();g.ellipse(LAKE.x,LAKE.y,LAKE.rx-1,LAKE.ry-1,0,0,7);g.clip();
+g.globalAlpha=0.7;g.drawImage(lakeFlow.draw(T),LAKE.x-LAKE.rx,LAKE.y-LAKE.ry,LAKE.rx*2,LAKE.ry*2);
+g.restore();
+}
+function drawCloudShade(g,cx,cy){
+if(!shadeC)shadeC=[DPGfx.cloud(6,'#14203c','#14203c'),DPGfx.cloud(15,'#14203c','#14203c')];
+g.globalAlpha=0.2;
+for(let i=0;i<4;i++){
+const w=620+i*90,h=w*0.55,x=(T*16+i*WW*0.31)%(WW+w)-w,y=(i*0.27+0.04)*WH;
+if(x+w<cx||x>cx+W/ZM||y+h<cy||y>cy+VH/ZM)continue;
+g.drawImage(shadeC[i&1],x,y,w,h);
+}
+g.globalAlpha=1;
+}
 function drawWorld(){
 const g=X,cx=G.cam.x,cy=G.cam.y;
 g.save();
@@ -40,6 +59,7 @@ g.drawImage(terr.c,cx*terrS,cy*terrS,W/ZM*terrS,VH/ZM*terrS,0,0,W,VH);
 g.scale(ZM,ZM);g.translate(-cx,-cy);
 if(G.shake>0&&opt.shake)g.translate((Math.random()-0.5)*G.shake*14,(Math.random()-0.5)*G.shake*14);
 if(G.rg)for(let i=0;i<G.rg.length;i++){const q=G.rg[i];if(q.x+640>cx&&q.x<cx+W/ZM&&q.y+440>cy&&q.y<cy+VH/ZM)g.drawImage(q.c,q.x,q.y);}
+if(DPGfx.on)drawAirFx(g,cx,cy);
 g.strokeStyle='rgba(255,255,255,.3)';g.lineWidth=1.5;
 for(let i=0;i<4;i++){
 g.globalAlpha=0.2+0.2*Math.sin(T*2+i*1.3);
@@ -106,6 +126,7 @@ if(G.merc.x>x0&&G.merc.x<x1&&G.merc.y>y0&&G.merc.y<y1&&explored(G.merc.x,G.merc.
 if(G.fountain.x>x0&&G.fountain.x<x1&&G.fountain.y>y0&&G.fountain.y<y1&&explored(G.fountain.x,G.fountain.y))dl.push(G.fountain);
 for(let i=0;i<G.units.length;i++){const t=G.units[i];if(t.x>x0&&t.x<x1&&t.y>y0&&t.y<y1&&!t.hidden&&(t.team===0||seen(t.x,t.y)))dl.push(t);}
 dl.sort(byY);
+if(DPGfx.on)for(let i=0;i<dl.length;i++){const e=dl[i];if(e.isB)DPGfx.contact(g,e.x,e.y+e.r*0.28,e.r*1.5,e.r*0.72,0.5);else if(e.isM)DPGfx.contact(g,e.x,e.y+e.r*0.3,e.r*1.35,e.r*0.6,0.45);}
 for(let i=0;i<dl.length;i++){
 const e=dl[i];
 if(e.isU)drawUnit(e);
@@ -182,6 +203,7 @@ if(hasQ)for(let j=0;j<q.oq.length;j++){const o=q.oq[j],ox=o.t&&o.t.x!==undefined
 }
 }
 for(let i=0;i<G.fx.length;i++)drawFx(G.fx[i]);
+if(DPGfx.on)drawCloudShade(g,cx,cy);
 drawFog(g);
 g.restore();
 drawNight(g);

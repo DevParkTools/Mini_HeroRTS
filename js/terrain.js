@@ -37,6 +37,7 @@ for(let i=0;i<Math.round(460*MS*MS);i++){
 const x=R()*WW,y=R()*WH,r=50+R()*110;
 g.drawImage(bl[i%4],x-r,y-r,r*2,r*2);
 }
+g.globalAlpha=0.3;g.drawImage(DPGfx.relief(480,Math.round(480*WH/WW),17,34,1.1),0,0,WW,WH);g.globalAlpha=1;
 g.lineCap='round';g.lineWidth=1.5;
 for(let i=0;i<Math.round(3600*MS*MS);i++){
 const x=R()*WW,y=R()*WH;

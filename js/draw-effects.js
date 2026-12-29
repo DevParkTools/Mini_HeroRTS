@@ -1,3 +1,4 @@
+const arrowRib=new DPGfx.Ribbon(7),ARC=['','#ff9a5a','#96ff8c','#aaffbe'];
 function drawFx(f){
 if(f.t<0)return;
 const g=X,p=f.t/f.d;
@@ -76,6 +77,7 @@ break;}
 case 'arrow':{
 const px=f.x+(f.x2-f.x)*p,py=f.y+(f.y2-f.y)*p-Math.sin(p*3.14)*10;
 const x=px,y=py;
+if(DPGfx.on){arrowRib.clear();for(let i=6;i>=0;i--){const q=Math.max(0,p-i*0.045);arrowRib.push(f.x+(f.x2-f.x)*q,f.y+(f.y2-f.y)*q-Math.sin(q*3.14)*10);}arrowRib.draw(g,f.pr?5:3,ARC[f.rc]||f.c,0.6,'#ffffff');}
 const an=Math.atan2(f.y2-f.y,f.x2-f.x),ca=Math.cos(an),sa=Math.sin(an),rc=f.rc;
 if(rc===1&&!f.pr){
 g.save();g.translate(x,y);g.rotate(f.t*24);
