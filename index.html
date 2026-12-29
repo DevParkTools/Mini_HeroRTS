@@ -3693,8 +3693,8 @@ if(!b.done)return '건설 중입니다';
 if(b.q.length>=7)return '대기열이 가득 찼습니다';
 if(r.g<cost[0]||r.w<cost[1])return r.g<cost[0]?'동전이 부족합니다':'책상이 부족합니다';
 if(G.popUsed[team]+d.food>G.popCap[team])return '돗자리가 필요합니다 (인원 한도)';
-if((k==='knight'||k==='priest'||k==='mage'||k==='flyer')&&maxTier(team)<1)return '교실 확장가 필요합니다';
-if(k==='siege'&&maxTier(team)<2)return '최종 확장가 필요합니다';
+if((k==='knight'||k==='priest'||k==='mage'||k==='flyer')&&maxTier(team)<1)return '교실 확장이 필요합니다';
+if(k==='siege'&&maxTier(team)<2)return '최종 확장이 필요합니다';
 if(k==='hero'){
 let cnt=0;
 for(let i=0;i<G.units.length;i++){const o=G.units[i];if(o.k==='hero'&&o.team===team&&o.hp>0){if(o.ht===ht)return '이미 같은 대장이 있습니다';cnt++;}}
@@ -3745,7 +3745,7 @@ if(techBusy(b.team,k))return '이미 연구 중입니다';
 const tc=TECH[k];
 if(tc){
 if(L>=1)return '이미 연구했습니다';
-if(maxTier(b.team)<1)return '교실 확장가 필요합니다';
+if(maxTier(b.team)<1)return '교실 확장이 필요합니다';
 const tr=G.res[b.team];
 if(tr.g<tc.cost[0]||tr.w<tc.cost[1])return tr.g<tc.cost[0]?'동전이 부족합니다':'책상이 부족합니다';
 tr.g-=tc.cost[0];tr.w-=tc.cost[1];b.rs={k:k,t:0,time:tc.time};
@@ -6597,7 +6597,7 @@ const x=64+i*290;
 X.fillStyle=stoneFill(X);X.fillRect(x,540,280,76);X.fillStyle=GOLD;X.fillRect(x,540,280,3);
 uiText(HELPS[i][0],x+16,570,16,PAR);uiText(HELPS[i][1],x+16,596,14,MUT);
 }
-uiText('동네 꼬마와 교감쌤는 경험치와 동전을 주고, 안개 속 적은 보이지 않습니다. 고지대는 시야가 넓고 원거리 공격이 덜 맞습니다.',640,652,14,MUT,'center');
+uiText('동네 꼬마와 교감쌤은 경험치와 동전을 주고, 안개 속 적은 보이지 않습니다. 고지대는 시야가 넓고 원거리 공격이 덜 맞습니다.',640,652,14,MUT,'center');
 }
 
 const ddAt={prace:null,arace:null,adiff:null};
