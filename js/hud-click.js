@@ -8,10 +8,10 @@ const cx=(x-W)/1.6+1280,cy=(y-H)/1.6+720,c=cmdAt(cx,cy);
 if(c&&(e.button===0||ms.touch))cmdPress(c,cx,cy);
 return true;
 }
-const TS=COMPACT?1.5:1;
+const TS=topK(),rk=resK();
 if(e.button!==0&&!ms.touch){const q=hudPt(x,y);if(!(y>=VH&&q.x>=MM.x&&q.x<=MM.x+MM.w&&q.y>=MM.y&&q.y<=MM.y+MM.h))return y>=VH;}
 if(G.tutBox&&x>=G.tutBox.x+G.tutBox.w-110&&x<=G.tutBox.x+G.tutBox.w&&y>=G.tutBox.y&&y<=G.tutBox.y+26){G.tut=-1;G.tutBox=null;try{localStorage.setItem('cf_tut','0');}catch(er){}sfx('click');return true;}
-if(y<=36&&x>=W-400&&x<=W-8)return true;
+if(y<=36*rk&&x>=W-400*rk)return true;
 if(!ms.touch&&!TALL&&x>=8&&x<=64&&y>=VH-46&&y<=VH-6&&idleCount()>0){idleWorker();sfx('click');return true;}
 if(ms.touch&&!TALL&&y<44*TS&&x>=300*TS&&x<=640*TS){
 const gx=x/TS;
@@ -20,11 +20,12 @@ if(gx>=362&&gx<=412){ms.grpAssign=!ms.grpAssign;sfx('click');say(ms.grpAssign?'�
 const gi=Math.floor((gx-416)/36);
 if(gi>=0&&gi<5&&gx<=416+gi*36+32){if(ms.grpAssign){assignGroup(gi+1);ms.grpAssign=false;}else selectGroup(gi+1);sfx('click');return true;}
 }
-const bx=x/TS,by=y/TS,hy0=COMPACT?20:0;
-if(bx>=6&&bx<=106&&by>=4&&by<=34){if(VS)vsQuit();else G.paused=true;sfx('click');return true;}
-if(bx>=112&&bx<=204&&by>=4&&by<=34){ms.boxMode=!ms.boxMode;sfx('click');return true;}
-if(bx>=210&&bx<=294&&by>=4&&by<=34){ms.qm=!ms.qm;sfx('click');say(ms.qm?'예약 모드 켜짐: 명령이 차례로 쌓입니다':'예약 모드 꺼짐');return true;}
-if(x>=6&&x<=84&&y>=48+hy0&&y<=144+hy0){
+const bx=x/TS,by=y/TS,tb=topBtns(),hq=heroCard(),hx=x/hq.k,hy=(y-hq.y)/hq.k;
+const inB=function(b){return bx>=b[0]-3&&bx<=b[0]+b[2]+3&&by>=b[1]-4&&by<=b[1]+33;};
+if(inB(tb[0])){if(VS)vsQuit();else G.paused=true;sfx('click');return true;}
+if(inB(tb[1])){ms.boxMode=!ms.boxMode;sfx('click');return true;}
+if(inB(tb[2])){ms.qm=!ms.qm;sfx('click');say(ms.qm?'예약 모드 켜짐: 명령이 차례로 쌓입니다':'예약 모드 꺼짐');return true;}
+if(hx>=0&&hx<=84&&hy>=48&&hy<=150){
 let h=heroOf(0);
 if(h&&G.sel.length===1&&G.sel[0]===h){const hs=heroList(0);if(hs.length>1){const ix=hs.indexOf(h);h=hs[(ix+1)%hs.length];}}
 if(h){

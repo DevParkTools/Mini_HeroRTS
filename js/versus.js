@@ -1,10 +1,4 @@
-let vsQuitAt=0;
-function vsQuit(){
- const n=Date.now();
- if(n-vsQuitAt<2500){mp.leave();return;}
- vsQuitAt=n;
- mp.toast('한 번 더 누르면 대전을 그만둡니다');
-}
+function vsQuit(){DPSettings.open('game');}
 
 let vsRun=false,vsMe=0,vsRace=0,vsTheir=-1,vsOpt=null;
 const VSUI={q:1,r:1,learn:1,atk:1,ground:1,move:1,pat:1,tech:1,build:1,bcancel:1,bfarm:1,btavern:1,baltar:1,brax:1,bhall:1,btower:1};
@@ -139,7 +133,7 @@ const mp=DPMulti.setup({
 game:'Mini_HeroRTS',version:1,title:'운동장 1대1 찜 전쟁',desc:'같은 운동장에서 반 대 반으로 맞붙습니다. 상대 건물을 모두 부수면 승리. 반은 점심시간 시작 화면에서 고른 반으로 나갑니다.',
 rule:'custom',time:0,
 theme:{accent:'#ffd24a',accentInk:'#2b1d1a',bg:'#fff3d0',ink:'#2b1d1a',line:'#2b1d1a'},
-launcher:{text:'친구와 1대1',css:'right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px)',when:function(){return scene===0||scene===4;}},
+launcher:{text:'친구와 1대1',css:'right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px)',when:function(){return scene===0&&!DPSettings.isOpen;}},
 onPrepare(m){
 if(!VS)vsOpt=Object.assign({},opt);
 VS=m;vsRun=false;vsNet=m.mode!=='ai';vsMe=vsNet?m.me:0;
@@ -163,4 +157,4 @@ G.over=0;G.paused=false;
 toTitle();
 }
 });
-DPRotate.button({css:'left:14px;bottom:14px',when:function(){return scene===0&&!mp.busy;}});
+DPRotate.button({css:'left:14px;bottom:14px',when:function(){return scene===0&&!mp.busy&&!DPSettings.isOpen;}});

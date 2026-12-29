@@ -25,9 +25,3 @@ const q=list[i];uiAdd(q[0],64,y,370,q[2],q[3],q[1],q[4],true);y+=q[2]+14;
 if(!IS_TOUCH)uiText('Enter 키로 바로 시작',68,690,16,'#2b1d1a');
 }
 
-function segRow(label,key,vals,names,cur,y,px,pw){
-uiText(label,px+32,y+29,17,PAR);
-const x0=px+(TALL?150:190),tw=pw-(TALL?172:222),cw=tw/vals.length;
-for(let i=0;i<vals.length;i++)uiAdd('set:'+key+':'+i,x0+i*cw,y,cw-3,44,cur===i?'main':'sub',names[i],TALL?14:15);
-}
-function nearIdx(a,v){let r=0;for(let i=1;i<a.length;i++)if(Math.abs(a[i]-v)<Math.abs(a[r]-v))r=i;return r;}

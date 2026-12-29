@@ -36,9 +36,9 @@ function drawWorld(){
 const g=X,cx=G.cam.x,cy=G.cam.y;
 g.save();
 g.beginPath();g.rect(0,0,W,VH);g.clip();
-g.drawImage(terr.c,cx,cy,W/ZM,VH/ZM,0,0,W,VH);
+g.drawImage(terr.c,cx*terrS,cy*terrS,W/ZM*terrS,VH/ZM*terrS,0,0,W,VH);
 g.scale(ZM,ZM);g.translate(-cx,-cy);
-if(G.shake>0)g.translate((Math.random()-0.5)*G.shake*14,(Math.random()-0.5)*G.shake*14);
+if(G.shake>0&&opt.shake)g.translate((Math.random()-0.5)*G.shake*14,(Math.random()-0.5)*G.shake*14);
 if(G.rg)for(let i=0;i<G.rg.length;i++){const q=G.rg[i];if(q.x+640>cx&&q.x<cx+W/ZM&&q.y+440>cy&&q.y<cy+VH/ZM)g.drawImage(q.c,q.x,q.y);}
 g.strokeStyle='rgba(255,255,255,.3)';g.lineWidth=1.5;
 for(let i=0;i<4;i++){
@@ -132,10 +132,10 @@ const ph=(T*8)%6.2832;
 if(Math.sin(ph)>0.6){g.fillStyle='#ffe38a';for(let q=0;q<5;q++){g.fillRect(m.x+10+q*5+Math.cos(q*2.1+T*20)*3,m.y-14-q*2+Math.sin(q*1.7+T*18)*4,2.4,2.4);}}
 }
 const tx='일꾼 '+n+'/5 · 동전 '+m.gold;
-g.font='400 13px '+FONT;g.textAlign='center';
-const tw=g.measureText(tx).width+16,px=m.x,py=m.y-m.r-26;
-g.fillStyle='rgba(43,29,26,.75)';g.fillRect(px-tw/2,py-11,tw,22);
-g.strokeStyle=n>5?'#ff5a4a':(n>0?'#e8d27a':'#8a7a55');g.lineWidth=1;g.strokeRect(px-tw/2+.5,py-10.5,tw-1,21);
+g.font='400 '+(TALL?18:13)+'px '+FONT;g.textAlign='center';
+const tw=g.measureText(tx).width+16,px=m.x,py=m.y-m.r-26,th=TALL?28:22;
+g.fillStyle='rgba(43,29,26,.75)';g.fillRect(px-tw/2,py-th/2,tw,th);
+g.strokeStyle=n>5?'#ff5a4a':(n>0?'#e8d27a':'#8a7a55');g.lineWidth=1;g.strokeRect(px-tw/2+.5,py-th/2+.5,tw-1,th-1);
 g.fillStyle=n>5?'#ff5a4a':(n>0?'#ffe9a8':'#b8a880');g.fillText(tx,px,py+5);g.textAlign='left';
 }
 for(let i=0;i<G.items.length;i++){const it=G.items[i];if(it.x>x0&&it.x<x1&&it.y>y0&&it.y<y1&&seen(it.x,it.y)){const bob=Math.sin(T*3+it.x)*3;g.fillStyle='rgba(255,230,140,.25)';g.beginPath();g.ellipse(it.x,it.y,14,6,0,0,7);g.fill();circ(g,it.x,it.y-12+bob,7,ITEMS[it.id].col,1.6);}}
@@ -185,7 +185,7 @@ for(let i=0;i<G.fx.length;i++)drawFx(G.fx[i]);
 drawFog(g);
 g.restore();
 drawNight(g);
-g.drawImage(vig.c,0,0);
+g.drawImage(vig.c,0,0,W,VH);
 if(ms.boxing&&ms.drag){
 g.strokeStyle='#4dff6a';g.lineWidth=1.5;g.fillStyle='rgba(77,255,106,.12)';
 const bx=Math.min(ms.sx,ms.x),by=Math.min(ms.sy,ms.y);

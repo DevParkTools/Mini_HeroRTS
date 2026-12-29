@@ -20,8 +20,8 @@ return '';
 function say(m){if(vsCtx&&meT)return;G.hint=m;G.hintT=2.5;}
 function alive(e){return e&&e.hp>0;}
 function hvOf(t){return t===0?G.hv:G.hv2;}
-function aiSpd(){return vsNet?1:[0.85,1,1.2,1.4][G.diff]*G.hc;}
-function aiGold(){return vsNet?1:[0.8,1,1.25,1.5][G.diff]*G.hc;}
+function aiSpd(){return vsNet?1:[0.7,0.88,1.1,1.35][G.diff]*G.hc;}
+function aiGold(){return vsNet?1:[0.65,0.88,1.15,1.45][G.diff]*G.hc;}
 
 function startGather(u,res){
 u.ord='gather';u.res=res;u.ctype=res.isM?'gold':'wood';u.gph=u.carry>0?2:0;u.gt=0;u.tgt=null;

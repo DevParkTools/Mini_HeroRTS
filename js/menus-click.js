@@ -23,7 +23,6 @@ for(let i=its.length-1;i>=0;i--)ovBtns.unshift(its[i]);
 }
 function btnClick(id){
 sfx('click');
-if(id.indexOf('set:')===0){const q=id.split(':');setPick(q[1],+q[2]);return;}
 if(id.indexOf('pr:')===0){opt.pr=+id.slice(3);dd=null;return;}
 if(id.indexOf('pc:')===0){opt.pc=+id.slice(3);dd=null;return;}
 if(id.indexOf('dd:')===0){
@@ -44,12 +43,8 @@ case 'pcol':opt.pc=(opt.pc+1)%8;break;
 case 'acol':opt.ac=(opt.ac+1)%8;break;
 case 'ahc':opt.hc=(opt.hc+1)%3;lobbyMsg('[알림] 상대 반 핸디캡이 '+Math.round(HCM[opt.hc]*100)+'%로 변경되었습니다.');break;
 case 'help':scene=3;break;
-case 'settings':scene=2;break;
+case 'settings':DPSettings.open();break;
 case 'back':scene=0;break;
-case 'sound':setSound(!opt.sound);break;
-case 'bv':case 'sv':{const vl=[0,0.33,0.66,1],k=id==='bv'?'bv':'sv';let ix=0;for(let q=0;q<4;q++)if(Math.abs(vl[q]-opt[k])<0.01)ix=q;opt[k]=vl[(ix+3)%4];applyVol();try{localStorage.setItem('cf_vol',JSON.stringify({b:opt.bv,s:opt.sv}));}catch(er){}break;}
-case 'spd':opt.spd=opt.spd===1?1.5:opt.spd===1.5?2:opt.spd===2?0.75:1;break;
-case 'tut':opt.tut=!opt.tut;try{localStorage.setItem('cf_tut',opt.tut?'1':'0');}catch(er){}break;
 case 'd0':opt.diff=0;break;
 case 'd1':opt.diff=1;break;
 case 'd2':opt.diff=2;break;

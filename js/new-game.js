@@ -4,7 +4,7 @@ if(terrMap!==opt.map){applyMap(opt.map);buildTerrain();terrMap=opt.map;}
 G={aiHt:(Math.random()*3)|0,aiSt:(Math.random()*4)|0,hv:[null,null,null],race:[pr,ar],col:[PCOL[opt.pc],PCOL[opt.ac===opt.pc?(opt.ac+1)%8:opt.ac]],hc:HCM[opt.hc],items:[],shop:{x:950*MS,y:690*MS,r:34},fountain:{x:1170*MS,y:690*MS,r:30},merc:{x:1000*MS,y:1150*MS,r:34,stock:3,cd:0},units:[],blds:[],trees:[],mines:[],fx:[],res:[{g:500,w:150},{g:500,w:150}],cam:{x:0,y:0},sel:[],groups:{},hdata:[{lv:1,xp:0,sk:[0,0,0,0],pts:1},null],kills:0,lost:0,time:0,over:0,diff:diff,mode:'',cmdMode:'',build:null,hint:'',hintT:0,paused:false,popCap:[0,0],popUsed:[0,0],alertT:0,hfree:[true,true],ai:{wave:0,next:[300,250,200,170][diff],t:0,bt:0},bq:null,xpGain:0};
 fogReset();
 spriteClear();
-ZM=1;
+ZM=TALL?1.7:COMPACT?1.25:1;
 tutInit();
 addCamps();
 buildRaceGround();

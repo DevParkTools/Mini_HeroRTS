@@ -35,7 +35,7 @@ const p=pt(e);
 if(ptrs[e.pointerId]){ptrs[e.pointerId]=p;if(ms.two&&ptrCount()>=2&&scene===1){const m=ptrMid(),dd=ptrDist();G.cam.x-=(m.x-twoMx)/ZM;G.cam.y-=(m.y-twoMy)/ZM;if(twoD>10&&dd>10)setZoom(ZM*dd/twoD,m.x,m.y);else camClamp();twoMx=m.x;twoMy=m.y;twoD=dd;return;}}
 ms.x=p.x;ms.y=p.y;ms.inside=true;ms.touch=e.pointerType==='touch';
 if(!ms.touch&&e.button===2&&(e.buttons&2)&&scene===1&&!G.paused&&p.y<VH){if(targeting()){G.build=null;G.cmdMode='';}else rightCommand(p.x/ZM+G.cam.x,p.y/ZM+G.cam.y);}
-if(G&&G.shopDrag){const d=G.shopDrag;if(Math.abs(p.y-d.sy)>6)d.m=true;if(d.m)G.shopScroll=clamp(d.s-(p.y-d.sy),0,Math.max(0,ITEMS.length*SW.rh-SW.lh));return;}
+if(G&&G.shopDrag){const d=G.shopDrag;if(Math.abs(p.y/winK()-d.sy)>6)d.m=true;if(d.m)G.shopScroll=clamp(d.s-(p.y/winK()-d.sy),0,Math.max(0,ITEMS.length*SW.rh-SW.lh));return;}
 if(scene===1){ms.wx=p.x/ZM+G.cam.x;ms.wy=p.y/ZM+G.cam.y;}
 if(ms.mm){
 const hq=hudPt(p.x,Math.max(p.y,VH));
@@ -68,13 +68,13 @@ worldClick(p.x/ZM+G.cam.x,p.y/ZM+G.cam.y,e.shiftKey,e.ctrlKey||e.metaKey);
 }
 ms.drag=false;
 }
-cv.addEventListener('wheel',function(e){if(scene!==1||G.paused)return;const p=pt(e);if(G.shopOpen&&p.x>=SW.x&&p.x<SW.x+SW.w&&p.y>=SW.y&&p.y<SW.y+SW.h){e.preventDefault();G.shopScroll=clamp((G.shopScroll||0)+e.deltaY*0.6,0,Math.max(0,ITEMS.length*SW.rh-SW.lh));return;}if(p.y>=VH)return;e.preventDefault();setZoom(ZM*(e.deltaY<0?1.1:1/1.1),p.x,p.y);},{passive:false});
+cv.addEventListener('wheel',function(e){if(scene!==1||G.paused)return;const p=pt(e);if(G.shopOpen&&p.x/winK()>=SW.x&&p.x/winK()<SW.x+SW.w&&p.y/winK()>=SW.y&&p.y/winK()<SW.y+SW.h){e.preventDefault();G.shopScroll=clamp((G.shopScroll||0)+e.deltaY*0.6,0,Math.max(0,ITEMS.length*SW.rh-SW.lh));return;}if(p.y>=VH)return;e.preventDefault();setZoom(ZM*(e.deltaY<0?1.1:1/1.1),p.x,p.y);},{passive:false});
 cv.addEventListener('pointerup',pUp);
 cv.addEventListener('pointercancel',function(e){if(G)G.ipress=null;delete ptrs[e.pointerId];if(ptrCount()===0)ms.two=false;ms.down=false;ms.mm=false;ms.drag=false;});
 cv.addEventListener('pointerleave',function(e){if(e.pointerType!=='mouse'||!document.hasFocus()){ms.inside=false;return;}const p=pt(e);ms.x=clamp(p.x,0,W);ms.y=clamp(p.y,0,H);});
 
 window.addEventListener('keydown',function(e){
-if(mp.busy&&!VS)return;
+if(DPSettings.isOpen||mp.busy&&!VS)return;
 audioInit();
 const c2=e.code||'';
 const k=/^Key[A-Z]$/.test(c2)?(e.shiftKey?c2.slice(3):c2.slice(3).toLowerCase()):e.key;

@@ -22,7 +22,7 @@ const ac2=opt.ac===opt.pc?(opt.ac+1)%8:opt.ac;
 uiFrame(X,x,y,w,660,true);
 const ix=x+20,iw=w-40;
 const mb={x:ix,y:y+20,w:iw,h:136,id:'map'};obPush(mb);
-X.drawImage(mmImg.c,ix,y+20,iw,136);X.strokeStyle='#7c612a';X.lineWidth=2;X.strokeRect(ix,y+20,iw,136);
+if(mmImg)X.drawImage(mmImg.c,ix,y+20,iw,136);X.strokeStyle='#7c612a';X.lineWidth=2;X.strokeRect(ix,y+20,iw,136);
 const ps=[[PH.x,PH.y,PCOL[opt.pc]],[EH.x,EH.y,PCOL[ac2]]];
 for(let i=0;i<2;i++){X.fillStyle=ps[i][2];X.beginPath();X.arc(ix+ps[i][0]/WW*iw,y+20+ps[i][1]/WH*136,6,0,7);X.fill();X.strokeStyle='#000';X.lineWidth=1.5;X.stroke();}
 uiText(MAPS[opt.map].n,ix,y+184,22,PAR,'left',true);
@@ -49,7 +49,7 @@ uiBack(0.82);
 ovBtns.length=0;
 {const pr=opt.pr===4?((T/6)|0)%4:opt.pr,ar=opt.ar===4?(((T/6)|0)+2)%4:opt.ar;lobbyAmb(pr,0,DW/2);lobbyAmb(ar,DW/2,DW/2);}
 if(!TALL){
-uiText('어느 반로 싸울까요',48,76,38,GOLD,'left',true);
+uiText('어느 반으로 싸울까요',48,76,38,GOLD,'left',true);
 for(let i=0;i<4;i++){const on=opt.pr===i;selCard(i,40+i*218,on?104:124,206,on?560:520,on);}
 selSide(924,30,316);
 drawDD();
@@ -57,7 +57,7 @@ return;
 }
 const k=Math.min(1,(H/2-30)/1500);
 pmBegin(640-640*k,360-750*k,k);
-uiText('어느 반로 싸울까요',640,56,42,GOLD,'center',true);
+uiText('어느 반으로 싸울까요',640,56,42,GOLD,'center',true);
 for(let i=0;i<4;i++)selCard(i,330+(i%2)*320,80+((i/2)|0)*364,300,350,opt.pr===i);
 selSide(372,820,536);
 drawDD();
@@ -67,7 +67,7 @@ pmEnd();
 function drawLoading(dt){
 loadT+=dt;
 if(!loadDone&&loadT>0.35){beginGame();scene=5;loadDone=true;}
-const p=clamp(loadT/2.6,0,1),e=loadEase(loadT/0.6);
+const p=clamp(loadT/1.8,0,1),e=loadEase(loadT/0.6);
 uiBack(1);
 const side=[[loadPR,PCOL[opt.pc],0],[loadAR,PCOL[opt.ac===opt.pc?(opt.ac+1)%8:opt.ac],1]];
 for(let i=0;i<2;i++){
@@ -92,7 +92,7 @@ X.fillStyle='#173a2e';X.fillRect(bx,642,bw,14);
 X.fillStyle=goldGrad(X,bx+2,644,bw-4,10);X.fillRect(bx+2,644,(bw-4)*p,10);
 uiText(LSTAGE[Math.min(4,(p*5)|0)]+' '+((p*100)|0)+'%',640,636,13,PAR,'center');
 uiText(LTIPS[((T/4)|0)%LTIPS.length],640,690,15,PAR,'center');
-if(p>=1&&loadDone){scene=1;setBgm('battle',G.race[0]);}
+if(p>=1&&loadDone&&blNeed(loadPR)&&blNeed(loadAR)){scene=1;setBgm('battle',G.race[0]);}
 }
 
 function drawResult(){
@@ -145,8 +145,7 @@ g.fillStyle='rgba(31,80,62,.95)';chPath(g,x+4,y+4,w-8,h-8,7);g.fill();
 }
 UIMG.stone.onload=function(){stonePat=null;hudBaseW=null;};
 try{const tv=localStorage.getItem('cf_tut');if(tv==='0')opt.tut=false;}catch(er){}
-try{const vv=JSON.parse(localStorage.getItem('cf_vol')||'null');if(vv){opt.bv=vv.b;opt.sv=vv.s;}}catch(er){}
-buildTerrain();
+try{const vv=JSON.parse(localStorage.getItem('cf_vol')||'null');if(vv){opt.bv=vv.b;opt.sv=vv.s;if(vv.m)opt.sound=false;for(const k of ['spd','diff','shake','vib','edge'])if(vv[k]!==undefined)opt[k]=vv[k];}}catch(er){}
 setBgm('title');
 blLoad();
 requestAnimationFrame(frame);
@@ -190,21 +189,3 @@ X.globalAlpha=1;
 const LTIPS=['소지품을 우클릭하거나 길게 누르면 버리기·다른 대장에게 주기·매점에 팔기를 할 수 있습니다.','밤에 가만히 선 4반 물총 암살자는 은신합니다. 감시 초소·교실·공중 유닛이 감지합니다.','일꾼으로 자판기와 책상을 모아 돗자리·훈련소·방송실 순서로 확장하세요.','대장이 레벨업하면 O키로 스킬을 배울 수 있습니다. 6레벨에 궁극기를 익힙니다.','동네 꼬마와 교감쌤을 처치하면 경험치와 동전, 아이템을 얻습니다.','중앙 매점에서 간식과 장비를 살 수 있습니다. 대장이 가까이 가야 합니다.','밤에는 시야가 줄어듭니다. 안개 속 적을 조심하세요.','인원이 50을 넘으면 동전 수입이 줄어듭니다(간식비).','교실을 업그레이드하면 대형 친구들을 훈련할 수 있습니다.'];
 const LSTAGE=['운동장을 만드는 중','자원을 배치하는 중','동네 꼬마와 교감쌤을 배치하는 중','교실을 준비하는 중','전투 준비 완료'];
 function loadEase(x){x=clamp(x,0,1);return 1-Math.pow(1-x,3);}
-function portBg(dim){
-const kb=Math.max(H/720,W/1280);
-X.save();X.translate((W-1280*kb)/2,(H-720*kb)/2);X.scale(kb,kb);
-drawTitle();
-X.restore();
-X.fillStyle='rgba(20,58,44,'+dim+')';X.fillRect(0,0,W,H);
-}
-function portMenu(dt){
-const k=W/DW;
-pmBegin(0,0,k);
-X.beginPath();X.rect(0,0,DW,DH);X.clip();
-if(scene===0)drawTitleScene();
-else if(scene===2)drawSettings();
-else if(scene===3)drawHelp();
-else if(scene===4)drawSelect();
-else if(scene===5)drawLoading(dt);
-pmEnd();
-}

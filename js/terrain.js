@@ -22,15 +22,20 @@ G.rg.push({c:c.c,x:hs[t].x-cx,y:hs[t].y-cy+10});
 }
 function buildTerrain(){
 const MP=MAPS[opt.map]||MAPS[0];
-terr=mk(WW,WH);
+terrS=RS>1.15?1.4:1;
+terr=mk(Math.round(WW*terrS),Math.round(WH*terrS));
 const g=terr.g;
+g.scale(terrS,terrS);
 g.fillStyle=MP.base;g.fillRect(0,0,WW,WH);
-const bc=MP.bc;
+const bl=MP.bc.map(function(c){
+const m=mk(96,96),gr=m.g.createRadialGradient(48,48,0,48,48,48);
+gr.addColorStop(0,c);gr.addColorStop(1,MP.fade);
+m.g.fillStyle=gr;m.g.fillRect(0,0,96,96);
+return m.c;
+});
 for(let i=0;i<Math.round(460*MS*MS);i++){
 const x=R()*WW,y=R()*WH,r=50+R()*110;
-const gr=g.createRadialGradient(x,y,0,x,y,r);
-gr.addColorStop(0,bc[i%4]);gr.addColorStop(1,MP.fade);
-g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2);
+g.drawImage(bl[i%4],x-r,y-r,r*2,r*2);
 }
 g.lineCap='round';g.lineWidth=1.5;
 for(let i=0;i<Math.round(3600*MS*MS);i++){
@@ -79,13 +84,14 @@ g.lineWidth=2;g.strokeStyle='#17406f';g.stroke();
 g.fillStyle='rgba(255,255,255,.16)';g.beginPath();g.ellipse(LAKE.x-30,LAKE.y-14,60,16,0,0,7);g.fill();
 mmImg=mk(MM.w,MM.h);
 const m=mmImg.g;
-m.drawImage(terr.c,0,0,WW,WH,0,0,MM.w,MM.h);
+m.drawImage(terr.c,0,0,terr.c.width,terr.c.height,0,0,MM.w,MM.h);
 }
 
 let vig=mk(1280,VH);
 function rebuildVig(){
-vig=mk(W,VH);
+vig=mk(Math.ceil(W/4),Math.ceil(VH/4));
 const g=vig.g;
+g.scale(0.25,0.25);
 const gr=g.createRadialGradient(W/2,VH/2,Math.min(W,VH)*0.5,W/2,VH/2,Math.max(W,VH)*0.62);
 gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.45)');
 g.fillStyle=gr;g.fillRect(0,0,W,VH);

@@ -20,7 +20,6 @@ if(e.team===0)setCursor('p','pointer');else setCursor('d','default');
 function frame(t){
 const rdt=(t-lastMs)/1000,dt=Math.min(0.05,rdt);
 lastMs=t;T=t/1000;
-if(scene===1&&!G.paused&&rdt>0&&rdt<0.12){RSF+=(rdt-RSF)*0.05;if(RSF>0.027&&RSCAP>1&&T-RST>2){RSCAP=Math.max(1,RSCAP-0.25);RSD++;RSF=0.02;RST=T;setLayout();}else if(RSF<0.019&&RSCAP<2&&RSD<2&&T-RST>10){RSCAP+=0.25;RST=T;setLayout();}}
 layoutCheck();X.setTransform(RS,0,0,RS,0,0);
 if(scene===1){
 if(TALL){X.fillStyle='#000';X.fillRect(0,0,W,H);}
@@ -37,16 +36,12 @@ drawInvShop();
 if(G.paused||(G.over&&G.overT>2.0&&!VS)){dsBegin(2,false);drawOverlays();dsEnd();}else drawOverlays();
 }else{
 setCursor('d','default');
-if(PORT){X.fillStyle='#000';X.fillRect(0,0,W,H);portMenu(dt);}
-else{
 dsBegin(2,true);
 if(scene===0)drawTitleScene();
-else if(scene===2)drawSettings();
 else if(scene===4)drawSelect();
 else if(scene===5)drawLoading(dt);
 else drawHelp();
 dsEnd();
-}
 }
 requestAnimationFrame(frame);
 }

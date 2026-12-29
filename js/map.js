@@ -4,7 +4,7 @@ const LAKE={x:1000*MS,y:830*MS,rx:150,ry:75};
 const MM={x:14,y:575,w:172,h:112,s:172/(2000*MS)};
 const PH={x:330*MS,y:930*MS},EH={x:1670*MS,y:370*MS};
 const M0={x:PH.x-220,y:PH.y+165},M1={x:EH.x+220,y:EH.y-165};
-let terr=null,mmImg=null;
+let terr=null,terrS=1,mmImg=null;
 const BLP=['pebble_0','pebble_1','pebble_2'],BLG=['tuft_0','tuft_1','tuft_2'],BLD2=['dry_0','dry_1','dry_2'],BLF=['frost_0','frost_1','frost_2'],BLW=['flower_0','flower_1','flower_2'];
 const MAPS=[
 {hg:[[640,560,120,70],[1360,880,120,70]],n:'흙먼지 운동장',tile:'흙',lake:[150,75],base:'#dcb67a',bc:['rgba(200,156,96,.35)','rgba(236,204,146,.35)','rgba(244,214,160,.3)','rgba(196,152,92,.3)'],fade:'rgba(220,182,122,0)',s1:'rgba(176,130,76,.4)',s2:'rgba(236,212,160,.5)',fc:['#e8c070','#d98a4a','#f3e2b0','#c46a3a'],w0:'#3fb8b0',w1:'#1a6a78',bank:'#7aa05a',cliff:'#b8844c',top:'#ecca92'},

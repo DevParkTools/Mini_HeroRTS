@@ -39,15 +39,17 @@ const invRects=[],shopRects=[];
 function drawInvShop(){
 const g=X;
 invRects.length=0;shopRects.length=0;
-const h=curHero();
+const h=curHero(),wk=winK(),ww=W/wk,wh=VH/wk;
+g.save();g.scale(wk,wk);
 if(nearMerc()){
-const ok=G.merc.stock>0&&G.res[0].g>=ud(0,'merc').cost[0],mx=W/2-75,my=VH-52;
+const ok=G.merc.stock>0&&G.res[0].g>=ud(0,'merc').cost[0],mx=ww/2-75,my=wh-52;
 rr(g,mx,my,150,44,6);g.fillStyle=ok?'#2a2210':'#1a1612';g.fill();g.strokeStyle='#2b1d1a';g.lineWidth=2;g.stroke();
 g.fillStyle=ok?'#ffe9a8':'#8a7a5a';g.font='400 14px '+FONT;g.textAlign='center';g.fillText('복학생 형 고용 '+ud(0,'merc').cost[0]+'원',mx+75,my+19);g.font='400 11px '+FONT;g.fillText('복학생 형 · 재고 '+G.merc.stock,mx+75,my+36);g.textAlign='left';
 shopRects.push({x:mx,y:my,w:150,h:44,merc:true});
 }
+g.restore();
 let tip=null;
-const hp=(ms.inside&&!ms.touch&&ms.y>=VH)?hudPt(ms.x,ms.y):null;
+const hp=(ms.inside&&!ms.touch&&(ms.y>=VH||TALL))?hudPt(ms.x,ms.y):null;
 if(h&&G.sel.length===1&&G.sel[0]===h){
 hudPass(rex(),function(g){
 g.fillStyle=GOLD;g.font='400 12px '+FONT;g.textAlign='center';g.fillText('소지품',874,569);g.textAlign='left';
@@ -72,13 +74,14 @@ g.fillStyle='#d8c79a';g.font='400 12px '+FONT;g.fillText(tip.t,tx+10,ty+38);
 if(!G.shopOpen)return;
 if(!nearShop(h)){G.shopOpen=false;G.shopDrag=null;return;}
 shopWin();
+g.save();g.scale(wk,wk);
 const sx=SW.x,sy=SW.y,sw=SW.w,sh=SW.h,ly=SW.ly,lh=SW.lh,mx=Math.max(0,ITEMS.length*SW.rh-lh);
 G.shopScroll=clamp(G.shopScroll||0,0,mx);
 uiFrame(g,sx-8,sy-8,sw+16,sh+16,true);
 g.fillStyle=GOLD;g.font='400 20px '+TITLEF;g.fillText('학교 매점',sx+16,sy+28);
 g.fillStyle='#f5c542';g.font='400 14px '+FONT;g.textAlign='right';g.fillText('보유 동전  '+(G.res[0].g|0),sx+sw-52,sy+28);g.textAlign='left';
 uiBtn(g,sx+sw-38,sy+8,26,26,'red','X',14);
-shopRects.push({x:sx+sw-38,y:sy+8,w:26,h:26,close:true});
+shopRects.push({x:sx+sw-46,y:sy,w:46,h:42,close:true});
 g.save();g.beginPath();g.rect(sx+6,ly,sw-12,lh);g.clip();
 const r0=Math.max(0,Math.floor(G.shopScroll/SW.rh)),r1=Math.min(ITEMS.length,Math.ceil((G.shopScroll+lh)/SW.rh));
 for(let i=r0;i<r1;i++){
@@ -91,10 +94,13 @@ g.fillStyle=ok?'#f5c542':'#8a6a3a';g.font='400 14px '+FONT;g.textAlign='right';g
 }
 g.restore();
 if(mx>0){const th=Math.max(24,lh*lh/(ITEMS.length*SW.rh));g.fillStyle='rgba(160,125,56,.7)';g.fillRect(sx+sw-14,ly+(lh-th)*G.shopScroll/mx,5,th);}
+g.restore();
 }
 const SW={x:0,y:0,w:460,h:324,ly:0,lh:0,rh:54};
-function shopWin(){SW.x=Math.round(W/2-SW.w/2);SW.y=Math.round(VH/2-SW.h/2);SW.ly=SW.y+44;SW.lh=SW.h-54;return SW;}
-function invShopClick(x,y,ev){
+function shopWin(){const k=winK();SW.x=Math.round(W/k/2-SW.w/2);SW.y=Math.round(VH/k/2-SW.h/2);SW.ly=SW.y+44;SW.lh=SW.h-54;return SW;}
+function invShopClick(ox,oy,ev){
+const k=winK();
+let x=ox/k,y=oy/k;
 for(let i=0;i<shopRects.length;i++){
 const r=shopRects[i];
 if(x>=r.x&&x<r.x+r.w&&y>=r.y&&y<r.y+r.h){
@@ -111,10 +117,11 @@ return true;
 }
 G.shopOpen=false;G.shopDrag=null;
 }
+x=ox;y=oy;
 const hq=hudPt(x,y);
 for(let i=0;i<invRects.length;i++){
 const r=invRects[i];
-if(y>=VH&&hq.x>=r.x&&hq.x<r.x+r.w&&hq.y>=r.y&&hq.y<r.y+r.h){
+if((y>=VH||hq.inv)&&hq.x>=r.x&&hq.x<r.x+r.w&&hq.y>=r.y&&hq.y<r.y+r.h){
 const h=curHero();
 if(h){
 if(ev&&ev.button===2)holdItem(h,r.i);
@@ -124,5 +131,5 @@ else useItem(h,r.i);
 return true;
 }
 }
-return false;
+return hq.inv===true;
 }

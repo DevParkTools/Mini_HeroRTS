@@ -48,6 +48,7 @@ s.start(t,sndRand()*0.5);s.stop(t+d+0.05);
 }
 
 function sfx(n){if(vsCtx&&meT)return;
+if(opt.vib&&IS_TOUCH&&(n==='click'||n==='err')&&navigator.vibrate)navigator.vibrate(n==='err'?25:8);
 if(!AC||!opt.sound)return;
 const t=AC.currentTime;
 const last=sfxLast[n]||0;

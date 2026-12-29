@@ -1,5 +1,14 @@
 const TK=1.5;
+const BK=1.6,ITC={x:0,y:0};
+function winK(){return TALL?2.4:COMPACT?1.4:1;}
+function itemCard(){ITC.x=W-140*BK;ITC.y=VH-172*BK;return ITC;}
 function hudPt(x,y){
+if(TALL){
+if(y>=VH)return {x:x/BK,y:540+(y-VH)/BK};
+const q=itemCard();
+if(invRects.length&&x>=q.x&&y>=q.y)return {x:812+(x-q.x)/BK,y:550+(y-q.y)/BK,inv:true};
+return {x:x,y:y};
+}
 if(y<VH)return {x:x,y:y};
 const ex=rex(),yy=y-VH+540;
 if(x<324)return {x:x,y:yy};
@@ -9,7 +18,10 @@ return {x:m<324?-1:m,y:yy};
 }
 function rex(){return COMPACT?W-1490:W-1280;}
 function hudPass(off,fn){
-X.save();X.translate(off,VH-540);fn(X);X.restore();
+X.save();
+if(TALL){const q=itemCard();X.translate(q.x,q.y);X.scale(BK,BK);X.translate(-812,-550);hudPanel(X,812,550,124,162);}
+else X.translate(off,VH-540);
+fn(X);X.restore();
 }
 
 function menuK(){return Math.min(W/DH,H/DW);}
