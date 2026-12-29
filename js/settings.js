@@ -11,7 +11,7 @@ segRow('소리','sound',[1,0],['켜짐','꺼짐'],opt.sound?0:1,150,px,pw);
 segRow('배경음 크기','bv',VOLS,vn,nearIdx(VOLS,opt.bv),212,px,pw);
 segRow('효과음 크기','sv',VOLS,vn,nearIdx(VOLS,opt.sv),274,px,pw);
 segRow('게임 속도','spd',SPDS,['x0.75','x1','x1.5','x2'],nearIdx(SPDS,opt.spd),336,px,pw);
-segRow('화면 방향','rot',[0,1,2],['자동','가로','세로'],ROT,398,px,pw);
+if(DPRotate.can)segRow('화면 회전','rot',[1,0],['켜짐','꺼짐'],DPRotate.on?0:1,398,px,pw);
 segRow('적 AI 난이도','diff',[0,1,2,3],['쉬움','보통','어려움','악몽'],opt.diff,460,px,pw);
 uiText('난이도는 다음 대전부터 적용됩니다',px+32,542,14,MUT);
 }
@@ -19,6 +19,6 @@ function setPick(key,i){
 if(key==='sound')setSound(i===0);
 else if(key==='bv'||key==='sv'){opt[key]=VOLS[i];applyVol();try{localStorage.setItem('cf_vol',JSON.stringify({b:opt.bv,s:opt.sv}));}catch(er){}}
 else if(key==='spd')opt.spd=SPDS[i];
-else if(key==='rot'){ROT=i;try{localStorage.setItem('cf_rot',String(ROT));}catch(er){}LAY.w=0;layoutCheck();}
+else if(key==='rot')DPRotate.set(i===0);
 else opt.diff=i;
 }

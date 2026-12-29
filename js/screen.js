@@ -4,9 +4,6 @@ const DW=1280,DH=720,HK=1.125,HR=203;
 let W=1280,H=720,VH=540,PORT=false,TALL=false,COMPACT=false,RS=1,RSCAP=2,RSF=0.0167,RSD=0,RST=0;
 const IS_TOUCH=('ontouchstart' in window)||navigator.maxTouchPoints>0;
 const LAY={w:0,h:0};
-const ROTN=['자동','가로 고정','세로 고정'];
-let ROT=0,ROTD=false;
-try{ROT=parseInt(localStorage.getItem('cf_rot'),10)||0;if(ROT<0||ROT>2)ROT=0;}catch(er){}
 function layoutCheck(){
 const vv=window.visualViewport;
 const iw=Math.round((vv&&vv.width)||window.innerWidth||0),ih=Math.round((vv&&vv.height)||window.innerHeight||0);
@@ -16,10 +13,6 @@ function setLayout(){
 const vv=window.visualViewport;
 let iw=Math.round((vv&&vv.width)||window.innerWidth||document.documentElement.clientWidth||1280),ih=Math.round((vv&&vv.height)||window.innerHeight||document.documentElement.clientHeight||720);
 LAY.w=iw;LAY.h=ih;
-ROTD=(ROT===1&&ih>iw)||(ROT===2&&iw>ih);
-const cs=cv.style;
-if(ROTD){cs.width=ih+'px';cs.height=iw+'px';cs.transformOrigin='0 0';cs.transform='translateX('+iw+'px) rotate(90deg)';const t=iw;iw=ih;ih=t;}
-else{cs.width='';cs.height='';cs.transformOrigin='';cs.transform='';}
 const port=ih>iw*1.15;
 if(port){W=1280;H=Math.max(1320,Math.min(3000,Math.round(1280*ih/iw)));VH=H-780;}
 else if(iw*9>=ih*16){W=Math.max(1280,Math.min(1800,Math.round(720*iw/ih)));H=720;VH=540;}

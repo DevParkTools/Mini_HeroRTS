@@ -47,7 +47,6 @@ case 'help':scene=3;break;
 case 'settings':scene=2;break;
 case 'back':scene=0;break;
 case 'sound':setSound(!opt.sound);break;
-case 'rot':ROT=(ROT+1)%3;try{localStorage.setItem('cf_rot',String(ROT));}catch(er){}LAY.w=0;layoutCheck();break;
 case 'bv':case 'sv':{const vl=[0,0.33,0.66,1],k=id==='bv'?'bv':'sv';let ix=0;for(let q=0;q<4;q++)if(Math.abs(vl[q]-opt[k])<0.01)ix=q;opt[k]=vl[(ix+3)%4];applyVol();try{localStorage.setItem('cf_vol',JSON.stringify({b:opt.bv,s:opt.sv}));}catch(er){}break;}
 case 'spd':opt.spd=opt.spd===1?1.5:opt.spd===1.5?2:opt.spd===2?0.75:1;break;
 case 'tut':opt.tut=!opt.tut;try{localStorage.setItem('cf_tut',opt.tut?'1':'0');}catch(er){}break;

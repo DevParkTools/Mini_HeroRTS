@@ -97,7 +97,7 @@ G=r.g;nid=r.nid;G.rg=o.rg;G.cam=o.cam;G.vis=o.vis;G.exp=o.exp;G.cmdMode=o.cmdMod
 G.sel=o.sel.map(id).map(vsById).filter(Boolean);
 G.groups={};
 for(const k in o.groups)G.groups[k]=o.groups[k].map(id).map(vsById).filter(Boolean);
-hovE=null;meT=0;vsSwap=false;
+hovE=null;meT=vsMe;vsSwap=false;
 rebuildGrid();
 if(vsMe)vsTurn();
 }
@@ -117,7 +117,7 @@ VS.result(G.over===1);
 function vsBegin(){
 const o=vsOpt;
 opt.map=VS.seed%MAPS.length;
-meT=0;vsSwap=false;vsCtx=0;vsQ=[];
+meT=vsNet?vsMe:0;vsSwap=false;vsCtx=0;vsQ=[];
 if(terrMap!==opt.map){applyMap(opt.map);buildTerrain();terrMap=opt.map;}
 if(vsNet){
 G={simS:VS.seed|0};
@@ -163,3 +163,4 @@ G.over=0;G.paused=false;
 toTitle();
 }
 });
+DPRotate.button({css:'left:14px;bottom:14px',when:function(){return scene===0&&!mp.busy;}});
