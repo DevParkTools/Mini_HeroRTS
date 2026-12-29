@@ -2178,8 +2178,8 @@ tavern:{hp:700,def:2,r:40,food:0,cost:[150,40],time:25},
 tower:{hp:550,def:4,r:30,food:0,cost:[100,60],time:20}
 };
 const NAMES=[
-{worker:'일꾼',foot:'왕국 기사병',hero:'아르덴',hall:'왕국 교실',rax:'훈련소',farm:'돗자리',altar:'방송실',archer:'왕국 궁수',knight:'왕국 기마병',tower:'감시 초소'},
-{worker:'철아귀 일꾼',foot:'철아귀 돌격병',hero:'족장 그라크',hall:'철아귀 소굴',rax:'전투 막사',farm:'고기 저장소',altar:'피의 방송실',archer:'철아귀 투창병',knight:'철아귀 늑대기수',tower:'가시 망루'},
+{worker:'일꾼',foot:'선도부원',hero:'김일등',hall:'1반 교실',rax:'훈련소',farm:'돗자리',altar:'방송실',archer:'새총 문제아',knight:'의자 기마병',tower:'감시 초소'},
+{worker:'볼보이',foot:'태권도부원',hero:'주장 강철',hall:'2반 체육관',rax:'체육창고',farm:'2반 돗자리',altar:'호루라기 단상',archer:'야구부 투수',knight:'뜀틀 돌격대',tower:'심판석'},
 {creep:'1학년 꼬맹이',ogre:'교감 선생님'}
 ];
 const TNAME={0:'1반',1:'2반'};
@@ -2680,7 +2680,7 @@ const ITEMS=[
 {n:'연극부 갑옷',c:200,def:4,col:'#aab4c4',t:'방어력 +4'},
 {n:'뽑기 반지',c:150,rg:2,col:'#7dffb0',t:'초당 체력 +2 회복'},
 {n:'에너지 음료',c:90,use:'haste',col:'#ff8ad0',t:'사용 시 10초간 공격·이동 가속'},
-{n:'조퇴증',c:130,use:'portal',col:'#5ab8ff',t:'3초 뒤 주변 우리 반과 교실으로 귀환'}
+{n:'조퇴증',c:130,use:'portal',col:'#5ab8ff',t:'3초 뒤 주변 우리 반과 교실로 귀환'}
 ];
 function equipItem(h,id){
 const it=ITEMS[id];
@@ -3347,7 +3347,7 @@ return '';
 }
 
 function dispel(u){
-if(!u||u.k!=='priest'||u.hp<=0)return '보건 담당가 아닙니다';
+if(!u||u.k!=='priest'||u.hp<=0)return '보건 담당이 아닙니다';
 if(u.stun>0)return '기절 상태입니다';
 if(u.dcd>0)return '정화 재사용 대기 중 ('+Math.ceil(u.dcd)+'초)';
 if(u.mana<25)return '집중력 부족';
@@ -3587,7 +3587,7 @@ u.res=res=nr;u.gph=0;
 }
 if(u.gph===0){
 if(stepTo(u,res.x,res.y,dt,res.r+u.r+10)||u.stuck>2.5){
-if(res.isM&&G.race[u.team]===3&&!entangled(u.team,res)){u.ord='idle';if(u.team===0)say('자판기이 필요합니다: 근처에 교실을 지으세요');return;}
+if(res.isM&&G.race[u.team]===3&&!entangled(u.team,res)){u.ord='idle';if(u.team===0)say('자판기가 필요합니다: 근처에 교실을 지으세요');return;}
 u.gph=1;u.gt=0;u.stuck=0;
 }
 }else if(u.gph===1){
@@ -3692,7 +3692,7 @@ const fr=k==='hero'&&ht===0&&!(hvd&&hvd.dead)&&G.hfree[team];if(fr)cost=[0,0];
 if(!b.done)return '건설 중입니다';
 if(b.q.length>=7)return '대기열이 가득 찼습니다';
 if(r.g<cost[0]||r.w<cost[1])return r.g<cost[0]?'동전이 부족합니다':'책상이 부족합니다';
-if(G.popUsed[team]+d.food>G.popCap[team])return '돗자리이 필요합니다 (인원 한도)';
+if(G.popUsed[team]+d.food>G.popCap[team])return '돗자리가 필요합니다 (인원 한도)';
 if((k==='knight'||k==='priest'||k==='mage'||k==='flyer')&&maxTier(team)<1)return '교실 확장가 필요합니다';
 if(k==='siege'&&maxTier(team)<2)return '최종 확장가 필요합니다';
 if(k==='hero'){
@@ -3768,7 +3768,7 @@ const mc=G.merc,d=ud(0,'merc'),r=G.res[0];
 if(!nearMerc()){say('우리 반 유닛이 복학생 텐트 가까이 있어야 합니다');sfx('err');return;}
 if(mc.stock<=0){say('복학생 형이 모두 고용되었습니다');sfx('err');return;}
 if(r.g<d.cost[0]){say('동전이 부족합니다');sfx('err');return;}
-if(G.popUsed[0]+d.food>G.popCap[0]){say('돗자리이 필요합니다 (인원 한도)');sfx('err');return;}
+if(G.popUsed[0]+d.food>G.popCap[0]){say('돗자리가 필요합니다 (인원 한도)');sfx('err');return;}
 r.g-=d.cost[0];mc.stock--;if(mc.stock===2)mc.cd=60;
 const u=addUnit('merc',0,mc.x+rnd(-30,30),mc.y+mc.r+20);
 G.fx.push({k:'spawn',x:u.x,y:u.y,t:0,d:0.7,c:'255,210,120'});
@@ -3801,7 +3801,7 @@ b.q.splice(i,1);
 
 function placeBuild(k,x,y,workers,q){
 const d=bd(0,k),r=G.res[0];
-if(k==='tower'&&!hasBld(0,'rax')){say('훈련소이 필요합니다');sfx('err');return false;}
+if(k==='tower'&&!hasBld(0,'rax')){say('훈련소가 필요합니다');sfx('err');return false;}
 if(k==='tavern'&&!hasBld(0,'altar')){say('방송실이 필요합니다');sfx('err');return false;}
 if(r.g<d.cost[0]||r.w<d.cost[1]){say(r.g<d.cost[0]?'동전이 부족합니다':'책상이 부족합니다');sfx('err');return false;}
 const sp=snapPos(k,x,y);x=sp.x;y=sp.y;
@@ -3962,7 +3962,7 @@ G.fx.push({k:'boom',x:dm.x,y:dm.y,t:0,d:1.1,rad:dm.r});
 G.mines.splice(i,1);rebuildGrid();
 if(mine0){
 sfx('alert');
-say(nearMine(dm.x,dm.y,0)?'자판기이 고갈되었습니다. 일꾼이 다른 자판기으로 이동합니다':'자판기이 고갈되었습니다! 새 자판기 근처에 교실을 지으세요');
+say(nearMine(dm.x,dm.y,0)?'자판기가 고갈되었습니다. 일꾼이 다른 자판기로 이동합니다':'자판기가 고갈되었습니다! 새 자판기 근처에 교실을 지으세요');
 }
 }
 for(let i=G.sel.length-1;i>=0;i--)if(G.sel[i].hp<=0)G.sel.splice(i,1);
@@ -3979,14 +3979,14 @@ else if(!p){G.over=2;G.overT=0;sfx('lose');}
 
 const TUT=[
 {t:'우리 교실을 클릭(탭)해서 선택하세요',ok:function(){return G.sel.length===1&&G.sel[0].isB&&G.sel[0].k==='hall'&&G.sel[0].team===0;}},
-{t:'일꾼을 드래그로 선택하고 자판기을 우클릭해서 동전을 뽑게 하세요 (자동 채취는 꺼져 있습니다)',tt:'일꾼을 탭해 선택한 뒤 자판기을 탭해서 동전을 뽑게 하세요 (자동 채취는 꺼져 있습니다)',ok:function(){for(let i=0;i<G.units.length;i++){const u=G.units[i];if(u.team===0&&u.k==='worker'&&u.hp>0&&u.ord==='gather')return true;}return false;}},
+{t:'일꾼을 드래그로 선택하고 자판기를 우클릭해서 동전을 뽑게 하세요 (자동 채취는 꺼져 있습니다)',tt:'일꾼을 탭해 선택한 뒤 자판기를 탭해서 동전을 뽑게 하세요 (자동 채취는 꺼져 있습니다)',ok:function(){for(let i=0;i<G.units.length;i++){const u=G.units[i];if(u.team===0&&u.k==='worker'&&u.hp>0&&u.ord==='gather')return true;}return false;}},
 {t:'명령 패널의 일꾼 버튼으로 일꾼을 6명까지 늘리세요',ok:function(){let n=0;for(let i=0;i<G.units.length;i++){const u=G.units[i];if(u.team===0&&u.k==='worker')n++;}for(let i=0;i<G.blds.length;i++){const b=G.blds[i];if(b.team===0)for(let j=0;j<b.q.length;j++)if(b.q[j].k==='worker')n++;}return n>=6;}},
-{t:'일꾼을 선택해 건설 버튼으로 돗자리을 지으세요 (인원 한도 증가)',ok:function(){return hasBldAny('farm');}},
-{t:'훈련소을 지으세요 (친구들을 훈련하는 건물)',ok:function(){return hasBldAny('rax');}},
+{t:'일꾼을 선택해 건설 버튼으로 돗자리를 지으세요 (인원 한도 증가)',ok:function(){return hasBldAny('farm');}},
+{t:'훈련소를 지으세요 (친구들을 부르는 건물)',ok:function(){return hasBldAny('rax');}},
 {t:'방송실을 지으세요 (대장 소환)',ok:function(){return hasBldAny('altar');}},
 {t:'방송실을 선택해 대장을 소환하세요',ok:function(){if(heroOf(0))return true;for(let i=0;i<G.blds.length;i++){const b=G.blds[i];if(b.team===0)for(let j=0;j<b.q.length;j++)if(b.q[j].k==='hero')return true;}return false;}},
 {t:'훈련소에서 친구들을 3명 이상 훈련하세요',ok:function(){let n=0;for(let i=0;i<G.units.length;i++){const u=G.units[i];if(u.team===0&&u.k!=='worker'&&u.k!=='hero')n++;}return n>=3;}},
-{t:'친구들을 모아 공격 이동(A+클릭 / 공격 버튼)으로 오른쪽 위 상대 교실를 공격하세요. 상대 건물을 모두 부수면 승리!',tt:'친구들을 모아 공격 버튼을 누르고 오른쪽 위 상대 교실를 탭하세요. 상대 건물을 모두 부수면 승리!',ok:function(){return G.kills>=4;}}
+{t:'친구들을 모아 공격 이동(A+클릭 / 공격 버튼)으로 오른쪽 위 상대 교실을 공격하세요. 상대 건물을 모두 부수면 승리!',tt:'친구들을 모아 공격 버튼을 누르고 오른쪽 위 상대 교실을 탭하세요. 상대 건물을 모두 부수면 승리!',ok:function(){return G.kills>=4;}}
 ];
 function hasBldAny(k){for(let i=0;i<G.blds.length;i++){const b=G.blds[i];if(b.team===0&&b.k===k)return true;}return false;}
 function tutInit(){G.tut=-1;G.tutT=0;G.tutFlash=0;}
@@ -4007,7 +4007,7 @@ const TOWER_R=290;
 function sysTick(){
 for(let i=0;i<G.mines.length;i++){
 const m=G.mines[i];
-if(!m.warn&&m.gold>0&&m.gold<=1000&&ownHallNear(0,m,700)){m.warn=1;say('자판기이 곧 고갈됩니다 (남은 동전 '+Math.max(0,m.gold|0)+')');sfx('alert');}
+if(!m.warn&&m.gold>0&&m.gold<=1000&&ownHallNear(0,m,700)){m.warn=1;say('자판기가 곧 고갈됩니다 (남은 동전 '+Math.max(0,m.gold|0)+')');sfx('alert');}
 }
 for(let i=0;i<G.units.length;i++){const u=G.units[i];u.aa=1;u.ad=0;}
 for(let i=0;i<G.units.length;i++){
@@ -5975,7 +5975,7 @@ case 'ground':G.cmdMode='ground';G.build=null;say('발사할 위치를 선택하
 case 'move':G.cmdMode='move';G.build=null;say('이동할 위치를 선택하세요');break;
 case 'stance':{let v=-1;const us=myUnits();for(let i=0;i<us.length;i++){if(us[i].k==='worker')continue;if(v<0)v=us[i].stance?0:1;us[i].stance=v;}say(v===1?'방어적 태세: 가까운 적만 공격하고 제자리로 돌아옵니다':'공격적 태세: 멀리 있는 적도 추격합니다');break;}
 case 'auto':{let v=-1;const us=myUnits(),ak=actSel()&&actSel().k==='mage'?'mage':'priest';for(let i=0;i<us.length;i++){if(us[i].k!==ak)continue;if(v<0)v=us[i].noAuto?0:1;us[i].noAuto=!!v;}say(v?'자동 시전 꺼짐':'자동 시전 켜짐');break;}
-case 'dispel':{const us=myUnits();let er='보건 담당가 없습니다';for(let i=0;i<us.length;i++){if(us[i].k!=='priest')continue;er=dispel(us[i]);if(!er)break;}if(er){say(er);sfx('err');}break;}
+case 'dispel':{const us=myUnits();let er='보건 담당이 없습니다';for(let i=0;i<us.length;i++){if(us[i].k!=='priest')continue;er=dispel(us[i]);if(!er)break;}if(er){say(er);sfx('err');}break;}
 case 'hold':{const us=myUnits();for(let i=0;i<us.length;i++){us[i].ord='hold';us[i].tgt=null;us[i].pat=null;us[i].oq=null;us[i].fol=null;}G.cmdMode='';say('위치 사수');break;}
 case 'pat':G.cmdMode='patrol';G.build=null;say('순찰할 위치를 선택하세요');break;
 case 'tech':G.cmdMode='tech';break;
@@ -6159,7 +6159,7 @@ if(id.indexOf('pc:')===0){opt.pc=+id.slice(3);dd=null;return;}
 if(id.indexOf('dd:')===0){
 const q=id.split(':'),i=+q[2];
 if(q[1]==='prace'){opt.pr=i;lobbyMsg('[알림] 플레이어가 반을 '+(i===4?'무작위':RACES[i].n)+'(으)로 변경했습니다.');}
-else if(q[1]==='arace'){opt.ar=i;lobbyMsg('[알림] 상대 반가 반을 '+(i===4?'무작위':RACES[i].n)+'(으)로 변경했습니다.');}
+else if(q[1]==='arace'){opt.ar=i;lobbyMsg('[알림] 상대 반이 반을 '+(i===4?'무작위':RACES[i].n)+'(으)로 변경했습니다.');}
 else{opt.diff=i;lobbyMsg('[알림] 상대 반 난이도가 '+['쉬움','보통','어려움','악몽'][i]+'(으)로 변경되었습니다.');}
 dd=null;return;
 }
@@ -6564,10 +6564,10 @@ else opt.diff=i;
 }
 
 const HELPC=[
-['마우스와 선택',[['좌클릭','선택, 드래그로 박스 선택'],['더블클릭','같은 종류 선택'],['우클릭','이동, 공격, 채집, 집결지'],['Shift','추가 선택, 명령 예약'],['Ctrl+숫자','부대 지정'],['Tab','하위 부대 전환'],['F1~F3','대장 선택'],['Space','대장 위치로'],['Backspace','교실으로']]],
+['마우스와 선택',[['좌클릭','선택, 드래그로 박스 선택'],['더블클릭','같은 종류 선택'],['우클릭','이동, 공격, 채집, 집결지'],['Shift','추가 선택, 명령 예약'],['Ctrl+숫자','부대 지정'],['Tab','하위 부대 전환'],['F1~F3','대장 선택'],['Space','대장 위치로'],['Backspace','교실로']]],
 ['명령',[['A','공격 이동'],['S / H','정지 / 사수'],['B','건설'],['Q W E R','대장 스킬'],['O','스킬 배우기'],['D / N / J','태세, 자동 침묵, 정화'],['Z X C V F G','소지품 사용'],['[ ]','게임 속도'],['F10 / Esc','메뉴']]],
 ['모바일',[['드래그','화면 이동'],['탭','선택, 이동, 공격'],['길게 끌기','박스 선택'],['두 손가락','화면 이동, 확대'],['일꾼','노는 일꾼 선택'],['지정','부대 저장'],['길게 누름','소지품 버리기·주기·팔기']]]];
-const HELPS=[['1. 자원 모으기','일꾼으로 동전과 책상을 모읍니다'],['2. 돗자리 짓기','인원 한도를 늘립니다'],['3. 훈련소과 방송실','친구들을 뽑고 대장을 부릅니다'],['4. 상대 교실 공격','건물을 모두 부수면 승리']];
+const HELPS=[['1. 자원 모으기','일꾼으로 동전과 책상을 모읍니다'],['2. 돗자리 짓기','인원 한도를 늘립니다'],['3. 훈련소와 방송실','친구들을 뽑고 대장을 부릅니다'],['4. 상대 교실 공격','건물을 모두 부수면 승리']];
 function helpCol(c,x,y,step){
 uiText(c[0],x,y,20,PAR,'left',true);
 for(let i=0;i<c[1].length;i++){
@@ -6763,7 +6763,7 @@ if(g.measureText(test).width>w&&line){g.fillText(line,x,yy);line=ws[i];yy+=lh;}e
 if(line)g.fillText(line,x,yy);
 }
 
-const lobbyLog=['[알림] 플레이어님이 게임에 참여했습니다.','[알림] 상대 반가 게임에 참여했습니다.','[알림] 반과 난이도를 정한 뒤 게임 시작을 누르세요.'];
+const lobbyLog=['[알림] 플레이어님이 게임에 참여했습니다.','[알림] 상대 반이 게임에 참여했습니다.','[알림] 반과 난이도를 정한 뒤 게임 시작을 누르세요.'];
 function lobbyMsg(t){lobbyLog.push(t);if(lobbyLog.length>5)lobbyLog.shift();}
 
 const LAMB=[];
@@ -6789,8 +6789,8 @@ else{X.globalAlpha=(r===0?0.25:0.35)+fl*0.4;X.fillStyle=c[1];X.beginPath();X.arc
 }
 X.globalAlpha=1;
 }
-const LTIPS=['소지품을 우클릭하거나 길게 누르면 버리기·다른 대장에게 주기·매점에 팔기를 할 수 있습니다.','밤에 가만히 선 4반 물총 암살자는 은신합니다. 감시 초소·교실·공중 유닛이 감지합니다.','일꾼으로 자판기과 나무를 모아 돗자리·훈련소·방송실 순서로 확장하세요.','대장이 레벨업하면 O키로 스킬을 배울 수 있습니다. 6레벨에 궁극기를 익힙니다.','동네 꼬마와 교감쌤를 처치하면 경험치와 동전, 아이템을 얻습니다.','중앙 매점에서 간식과 장비를 살 수 있습니다. 대장이 가까이 가야 합니다.','밤에는 시야가 줄어듭니다. 안개 속 적을 조심하세요.','인원가 50을 넘으면 동전 수입이 줄어듭니다(간식비).','교실을 업그레이드하면 대형 친구들을 훈련할 수 있습니다.'];
-const LSTAGE=['운동장을 만드는 중','자원을 배치하는 중','동네 꼬마와 교감쌤를 배치하는 중','교실을 준비하는 중','전투 준비 완료'];
+const LTIPS=['소지품을 우클릭하거나 길게 누르면 버리기·다른 대장에게 주기·매점에 팔기를 할 수 있습니다.','밤에 가만히 선 4반 물총 암살자는 은신합니다. 감시 초소·교실·공중 유닛이 감지합니다.','일꾼으로 자판기와 책상을 모아 돗자리·훈련소·방송실 순서로 확장하세요.','대장이 레벨업하면 O키로 스킬을 배울 수 있습니다. 6레벨에 궁극기를 익힙니다.','동네 꼬마와 교감쌤을 처치하면 경험치와 동전, 아이템을 얻습니다.','중앙 매점에서 간식과 장비를 살 수 있습니다. 대장이 가까이 가야 합니다.','밤에는 시야가 줄어듭니다. 안개 속 적을 조심하세요.','인원이 50을 넘으면 동전 수입이 줄어듭니다(간식비).','교실을 업그레이드하면 대형 친구들을 훈련할 수 있습니다.'];
+const LSTAGE=['운동장을 만드는 중','자원을 배치하는 중','동네 꼬마와 교감쌤을 배치하는 중','교실을 준비하는 중','전투 준비 완료'];
 function loadEase(x){x=clamp(x,0,1);return 1-Math.pow(1-x,3);}
 function portBg(dim){
 const kb=Math.max(H/720,W/1280);
