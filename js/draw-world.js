@@ -57,7 +57,7 @@ g.save();
 g.beginPath();g.rect(0,0,W,VH);g.clip();
 g.drawImage(terr.c,cx*terrS,cy*terrS,W/ZM*terrS,VH/ZM*terrS,0,0,W,VH);
 g.scale(ZM,ZM);g.translate(-cx,-cy);
-if(G.shake>0&&opt.shake)g.translate((Math.random()-0.5)*G.shake*14,(Math.random()-0.5)*G.shake*14);
+if(G.shake>0&&opt.shake)g.translate((Math.random()-0.5)*G.shake*5,(Math.random()-0.5)*G.shake*5);
 if(G.rg)for(let i=0;i<G.rg.length;i++){const q=G.rg[i];if(q.x+640>cx&&q.x<cx+W/ZM&&q.y+440>cy&&q.y<cy+VH/ZM)g.drawImage(q.c,q.x,q.y);}
 if(DPGfx.on)drawAirFx(g,cx,cy);
 g.strokeStyle='rgba(255,255,255,.3)';g.lineWidth=1.5;
